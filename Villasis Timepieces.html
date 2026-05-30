@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Villasis Time Pieces | Timeless Elegance on Every Wrist</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #faf8f5;
+            color: #1e1e1e;
+            scroll-behavior: smooth;
+        }
+
+        /* luxury palette: black, gold, white, warm grey */
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f5e7b2;
+            --dark: #0a0a0a;
+            --charcoal: #1c1c1c;
+            --cream: #fffef7;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+
+        /* Sticky navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo-area h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 30%, var(--gold) 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-area p {
+            font-size: 0.7rem;
+            color: #aaa;
+            letter-spacing: 1px;
+        }
+
+        .search-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .search-box {
+            background: #2a2a2a;
+            border-radius: 48px;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid #3a3a3a;
+            transition: all 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+        }
+
+        .search-box i {
+            color: var(--gold);
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-weight: 400;
+            width: 180px;
+        }
+
+        .filter-select {
+            background: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            border-radius: 48px;
+            padding: 0.5rem 1rem;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            background: #2a2a2a;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .cart-icon i {
+            font-size: 1.6rem;
+            color: var(--gold);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: var(--gold);
+            color: black;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 0.2rem 0.5rem;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* Sale banner */
+        .sale-banner {
+            background: linear-gradient(95deg, #1e1a0c, #2c2412);
+            color: var(--gold);
+            text-align: center;
+            padding: 0.8rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        /* product grid */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #f0e9df;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold-light);
+        }
+
+        .badge-sale {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--gold);
+            color: #0a0a0a;
+            font-weight: 800;
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background: #f3f0ea;
+            transition: 0.3s;
+        }
+
+        .product-info {
+            padding: 1.2rem;
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sku {
+            font-size: 0.7rem;
+            color: #6c6c6c;
+            margin-bottom: 0.5rem;
+            font-family: monospace;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            margin: 0.8rem 0;
+        }
+
+        .original-price {
+            font-size: 0.85rem;
+            color: #8f8f8f;
+            text-decoration: line-through;
+        }
+
+        .discounted-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #b87c00;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: 0.8rem;
+        }
+
+        .btn {
+            flex: 1;
+            border: none;
+            border-radius: 40px;
+            padding: 0.5rem 0;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+
+        .btn-buy {
+            background: #0a0a0a;
+            color: white;
+            border: 1px solid #2c2c2c;
+        }
+        .btn-buy:hover {
+            background: var(--gold);
+            color: #0a0a0a;
+            border-color: var(--gold);
+        }
+        .btn-design {
+            background: #f0ede8;
+            color: #2c2c2c;
+        }
+        .btn-design:hover {
+            background: #e3dbca;
+        }
+        .btn-cart {
+            background: #fff0db;
+            color: #7a5800;
+            border: 1px solid #f0e0c0;
+        }
+        .btn-cart:hover {
+            background: var(--gold-light);
+        }
+
+        /* cart sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -480px;
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            box-shadow: -8px 0 30px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0a0a0a;
+            color: white;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid #f0e6da;
+            padding-bottom: 1rem;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-price {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .cart-qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .cart-qty button {
+            background: #f1f1f1;
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .remove-item {
+            color: #b91c1c;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 2px solid #e2d8cd;
+            background: #fefaf5;
+        }
+
+        .cart-total {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin: 0.8rem 0;
+        }
+
+        .checkout-btn {
+            background: var(--gold);
+            width: 100%;
+            padding: 0.9rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .empty-cart-msg {
+            text-align: center;
+            padding: 2rem;
+            color: #8b8b8b;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-filter {
+                justify-content: space-between;
+            }
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #e0d6c8;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #5a5a5a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo-area">
+        <h1>VILLASIS TIME PIECES</h1>
+        <p>Timeless Elegance on Every Wrist</p>
+    </div>
+    <div class="search-filter">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search watches...">
+        </div>
+        <select id="brandFilter" class="filter-select">
+            <option value="all">All Brands</option>
+        </select>
+        <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+</div>
+
+<div class="sale-banner">
+    ✨ ₱1,000 OFF ON ALL WATCHES ✨
+</div>
+
+<div class="container">
+    <div class="products-header">
+        <h2>Luxury Collection</h2>
+        <span id="resultCount"></span>
+    </div>
+    <div id="productsGrid" class="products-grid"></div>
+</div>
+
+<footer>
+    <i class="fas fa-clock"></i> Villasis Time Pieces — Authentic & Premium Timepieces
+</footer>
+
+<!-- Cart Sidebar -->
+<div class="overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <span><i class="fas fa-shopping-bag"></i> Shopping Cart</span>
+        <i class="fas fa-times" id="closeCart" style="cursor:pointer; font-size: 1.5rem;"></i>
+    </div>
+    <div id="cartItemsList" class="cart-items">
+        <div class="empty-cart-msg">Your cart is empty.</div>
+    </div>
+    <div class="cart-footer">
+        <div>Total (<span id="cartItemCount">0</span> items)</div>
+        <div class="cart-total">₱<span id="cartTotalPrice">0</span></div>
+        <button class="checkout-btn" id="checkoutBtn">CHECKOUT →</button>
+    </div>
+</div>
+
+<script>
+    // ---------- RAW DATA (EXACTLY FROM PROVIDED DATASHEET) ----------
+    // Embedded as raw TSV string: columns: Thumbnail, SKU Number, Product Name, Price, Product Review, Number of sold, Brand, Product Model, Product Type
+    const rawDataString = `Thumbnail	SKU Number	Product Name	Price	Product Review	Number of sold	Brand	Product Model	Product Type
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0t-mdqzcev5ig6r6c	MZCJWKSO	MK MENS WATCH MK DYLAN RED Oversized watch silicone band OEM.JAPAN MOVEMENT	5619	4.8	80	Michael Kors	Dylan	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l7-mn40xkbi2zur16	AWP4556U	Bvulgari Serpenti	6189	4.9	0	Bvulgari	Serpenti	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-820ld-mo54cxigskqqf5	46A2KF4S	MK Watch Bradshaw Leather, Genuine Leather Band #SoldperPiece	5499	4.9	690	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l5-mngshnz10d8mbc	FON7HPRR	Michael kors Lexington functional chronograph unisex watch	5349	4.7	9	Michael Kors	Lexington	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820le-mnkt4pwxa39g56	QA06PPH7	Ome ga De-Ville PPrestige Automatic Mechanical	7199	4.9	0	Omega	De-Ville Prestige	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztd-mjxk3n3i99txe6	CN1F7S2P	Men's Oversized watch FS4776 FS Machine chronograph	5080	4.8	94	Fossil	FS Machine (FS4776)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820la-mo6iicj3t2bq34	1D6T8E53	Michael kors Lexington Gold-tone with functional chronograph #SOLD PER PIECE	5349	4.9	151	Michael Kors	Lexington	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lc-mop4avev06ipbe	70KLL0QF	MK Watch Bradshaw MK5550  Chronograph #each #PAWNABLE	5499	4.9	740	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l7-mn55vdtt9ced2d	S1NWRAPB	MICHAEL KORS LEXINGTON WATCH	5349	5	41	Michael Kors	Lexington	Authentic
+https://down-ph.img.susercontent.com/file/3aea1fb4a94f8f35fffd6afd1b88bb82	DXHFQKUM	TOP SALES ! MK Watch Pawnable Bradshaw MK5605 Gold-tone Chronograph #Sold per piece	5499	4.9	10000	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasj-maxrwnmbetm93f	YGUCCW5K	MK watch  Bradshaw Leather Authentic quality	5499	5	23	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasc-m8349w3ui99d7d	6BL8PH79	MK Watch Leather band -  TISSOT  - Automatic mechanical	7499	4.9	0	Michael Kors	Not specified (Tissot band)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820la-mohofpr81wr0a2	F9FJQ5BS	MK Watch Bradshaw Chronograph Two-tone -Authentic Quality US Grade-	5499	4.9	862	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l4-mogik648xssg52	CVF4D52O	MIchael Kors Jet Mstr II Chronograph mens watch	6049	4.9	0	Michael Kors	Jet Master II	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7r990-lyn92w9ugovyd7	T69JBIFD	Oversized mens watch MK Watch Brecken MK8483 authentic quality	5754	4.9	437	Michael Kors	Brecken	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lg-mo0l7u5243cyb5	ON3MDWNC	Nhpn watch - FSL Leather Chronograph Authentic Quality US Grade	5079	5	13	Fossil	FSL Leather Chronograph (generic)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ras8-majgsyjjrsmmd8	YEUFEN1J	mk set watch mk5145 authentic quality	7499	4.9	0	Michael Kors	Runway (mk5145)	Authentic
+https://down-ph.img.susercontent.com/file/ed6737dfa9b27001d78e7a842078806f	7KE3VVXD	TOP SALES ! Pawnable MK Watch Pawnable Slimrunway plain dial MK3179#Sold per piece	5169	4.9	9000	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zto-mjrqm2xjmx362e	UUSQ0G15	Oversized mens watch MK Watch Brecken MK8483 authentic quality	5754	4.8	641	Michael Kors	Brecken	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztm-me0sg9ab785he0	1SSFA06Q	Ome ga De-Ville PPrestige Automatic Mechanical	7199	5	0	Omega	De-Ville Prestige	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-820lg-mo6hsw03e8zld1	CKE0CRHG	Michael Kors Lexington Chronograph watches	5349	3	3	Michael Kors	Lexington	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztf-ml7a21lu1khu37	4LJVI40W	TOP SALES ! MK Watch pawnable Square face Ladies watches MK3644 #COD	5169	4.8	285	Michael Kors	Square face (MK3644)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0k-mdppmuawzasq5d	MYQX09R9	CAR TIER BOX,Gift boxes  with paperbag ✔Complete Inclusions	4399	4.5	0	Cartier	Not a watch	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztj-mfatcuwetafhc5	GLOS8C48	BEST SELLING! Series watch MK Bradshaw Authentic Quality / Pawnable #Sold per piece	5499	5	114	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lc-mo6jeownl5vp12	7LB2CESY	Nhpn watch - FSL Leather Functional Chronograph / Genuine Leather Authentic Quality	5199	5	1	Fossil	FSL Leather Chronograph	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7r98w-lylng3wnp3b2dd	M299XZ70	Authentic Quality MK Watch Runway MK5191 /MK5145 Rubber	5485	4.9	191	Michael Kors	Runway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztq-mg3bq4jwp9fy92	5D7RWT0K	mk watch square face leather mk2586 authentic quality	5499	4.9	38	Michael Kors	Square face (MK2586)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0p-mc030qtkmu75e5	FQJNXVWT	MK watch 5628 Bradshaw chronograph watch	5899	4.7	90	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l5-mohmm0yqbr4c93	BASA83JH	Rolex Submariner Oyster 40mm watch for men with complete inclusions	6849	4.8	135	Rolex	Submariner	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztm-ml7fl41wqcxvb8	PUV17R2M	TOP SALES ! MK Watch Pawnable  Bradshaw chronograph watch  #EACH	5499	4.9	2000	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zto-me8drl20dlvqf5	NNS62R8Q	ROLEX Datejust Rhinestone dial Automatic Mechanical  #sold per piece	6518	4.8	471	Rolex	Datejust	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztg-mejle5ll4ydj40	HJYXA57U	MK  Casual watch  Square face  Emery petite watch	5169	5	39	Michael Kors	Emery	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0p-mcucyvbvtjht1b	H35TK26L	Casual watches PS numbers dial Philip Stein Teslar dual time Leather watch #Sold per piece	5799	4.9	0	Philip Stein	Teslar Dual Time	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-820l6-mn1647sqvablb5	I4FHZU2D	Rolex watch Daytona AUTOMATIC Mechanical High Quality with complete inclusions	7699	4.9	0	Rolex	Daytona	Super C
+https://down-ph.img.susercontent.com/file/b579e54173de01686676d9d4da59b3b8	H1T6S51P	TOP SALES! MK Watch Pawnable Mini, 26mm Petite Lexington MK3229	5574	4.9	3000	Michael Kors	Lexington (Petite)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztd-mg3bv2xezevjb8	HNZRGGAL	MK watch leather Square face Analog watch	5499	4.5	139	Michael Kors	Square face (generic)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lg-mokh0083e13j71	HLJMQR27	Nhpn Quartz watch - FSL Grant 36mm small (often identified as FS4814).	6238	4.9	Any 3 enjoy ₱110 off	Fossil	Grant (FS4814)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820ld-mo4syzm1apdv53	9AN17N1B	MK Watch  Bradshaw Leather Chronograph watch	5499	4.9	512	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/2057a4ea477f16f885a6d643e0401113	E6TX81YD	MK Watch Bradshaw Ceramic MK5743 Authentic & Pawnable #EACH	5349	4.9	510	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lg-mn6krfyycumg7e	L9C1IQEJ	Rolex Yacht-Master 40 black ceramic bezel and a black Oysterflex bracelet.	7149	4.8	63	Rolex	Yacht-Master	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-7qukw-ljnlgldpvsz0c2	9EXGQ3NY	TOP SALES ! MK Watch Pawnable Bradshaw MK5605 Gold-tone Chronograph #each	5499	4.8	518	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/5065f92d70ecc936add297da53f85818	8T40W04A	MK Watch Slim Hartman MK3521#OEM #Pawnable	5349	4.9	431	Michael Kors	Hartman	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l5-mn3nnjw4xs0437	HZ7KZ5S3	MK Watch Parker White Ceramic with date & chrono function	6299	4.9	109	Michael Kors	Parker	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l9-moqfu8vu1sek6a	MUHGPO88	MK watch 5662 Newyork series gold oversized watch	5499	4.9	55	Michael Kors	New York	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l9-mn57hzphrxmr41	SNC3HV0A	MK watch 'Brenner' Square face Mesh Strap Watch, 31mm | COD	5079	4.8	311	Michael Kors	Brenner	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lh-moj1yl0tqm8e0c	IUY9CG6T	Ladies watches square face 24mm FSL watch Authentic quality	5499	4.8	126	Fossil	Square face (generic)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztp-mjs4oi9zs9vkf3	AK8D4286	pawnable mk watch square face all gold mk3644 authentic quality	5169	4.9	324	Michael Kors	Square face (MK3644)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztg-mfyz372i33t43d	WSNZOSIP	Casual watches PS roman dial Philip Stein Teslar dual time Leather watch #Sold per piece	5799	4.9	67	Philip Stein	Teslar Dual Time	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasf-m293nptvzzwi5c	6U61R8B2	COD FSL watch Mens watch FS ME3080 moderm machine automatic watch	6999	4	5	Fossil	Modern Machine (ME3080)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztq-mel05nd8gsg6f5	393OH7VX	ROLEX datejust jubilee PLAIN automatic watch  #sold per piece	6518	4.8	716	Rolex	Datejust	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasd-m7ng3d36gjha0f	ZFXZZS9V	pawnable mk watch pave oversized mk6095 authentic quality	5619	5	36	Michael Kors	Pave oversized (MK6095)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l7-mn3n5agfg2kg91	LSBZVSNW	Pawnable watch MK Parker with date&chrono function mk6055	6199	4.9	110	Michael Kors	Parker	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rask-m9gvebae3p6b70	XMBE7DNH	Casual watches PS roman dial Philip Stein Teslar dual time watch	6799	4.8	40	Philip Stein	Teslar Dual Time	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztp-ml7gthgj3htta1	1USMNUZX	TOP SALES ! MK Watch Bradshaw  Analog&Chronograph mk5605 Unisex #each	5499	4.9	1000	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/af1fe25bc3a7908cc4de228f679c24ad	TAZ84YV0	MK Watch Slimrunway plain dial Mesh Watch Adjustable Lock #each	4989	4.9	713	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/b68fafb5b653b39ccd887fb778038728	11XJSLJS	TOP Graded! MK Watch Darcy mk3337 Pawnable Unisex watch #each	5079	4.9	779	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lf-mntsqy65wum80f	05OMPE58	MK Watch Runway Twisted MK3131/MK3199	5499	4.8	652	Michael Kors	Runway Twisted	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztj-menq5jwgs3cw35	COS2WSVK	FS Men's Oversized watch FS4776 fo ssil  Machine chronograph	5080	4.2	48	Fossil	FS Machine (FS4776)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lf-mnauiy4cwohsf2	YT1DHF7W	Authentic Quality MK Watch Runway MK5191 /MK5145 Rubber	5485	5	16	Michael Kors	Runway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lb-mmmotloz5oug21	FWA5NWSS	RO LE X Daydate AUTOMATIC MECHANICAL 40mm Luminous dial Rolex daydate	7499	5	0	Rolex	Day-Date	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-820la-mohpoqwvoetq14	W9XFHSBS	Michael Kors Women's Darcy watch black crystal-encrusted bezel	5169	4.9	0	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0k-mb6g4ch22zzif2	GTSETVSO	MK Watch Darcy Ladies Luxury Full stone face designed watch #sold per piece	5169	5	0	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lb-mogfsw256gwc83	6I8EV7O0	MIchael Kors Silver blue MK8354 Jet Mstr II	6049	4.9	Any 3 enjoy ₱110 off	Michael Kors	Jet Master II	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820li-moj243cls0sh54	DIQHYP78	TOP GRADE FSL 28mm petite Square face watch	5499	4.9	101	Fossil	Square face (petite)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasl-m7ub5dwqquu6ce	V86T5SV2	MK Watch Slimrunway plain dial Mesh MK8607 #Sold per piece	4989	5	67	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztn-mkypya7i8kjna9	PTWAVU90	MK Warch  Slim Runway Ceramic, model MK4295,	5169	4.8	105	Michael Kors	Runway Ceramic	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lc-moje58v16qdqb4	CCR365LQ	MICHAEL KORS TWOTONE GOLD BLACK DIAL LEXINGTON WATCH	5499	4.9	Any 3 enjoy ₱110 off	Michael Kors	Lexington	Authentic
+https://down-ph.img.susercontent.com/file/05e43a2322ac18d20a8b37fda464bdbe	CPXEG6IJ	MK Watch  Slimrunway Mesh roman dial Adjustable Lock #each	4989	4.8	558	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0h-mdptioy7ce2u26	2URBC8IF	DW Dapper Durham B34R5 28mm Leather watch #each	5349	5	7	Daniel Wellington	Dapper Durham	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztd-mkkod3hyfwg697	2RZWGKF0	F S L women's Midsize Chronograph stainless steel watch, BQ3035.	6249	5	2	Fossil	Midsize Chronograph (BQ3035)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l6-mnghad4e62gxb0	F7WH0GU2	MK WATCH  - VBL- Skeleton Dial with Rhinestones designed	6749	4.9	0	Michael Kors	VBL Skeleton (model unclear)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0m-md4dyqs9vcdqaa	PKRTE4LF	pawnable mk watch 26mm mini lexington Rose gold	5574	4.8	124	Michael Kors	Lexington (Mini)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7qul6-lk8zfapj6kcvd5	I94GF6C0	MK Watch Slimrunway MK6682	5079	4.9	246	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l7-mohl9hxqv6dq52	Z5KF5Y25	RO LE X GMT MSTR II JUBILEE Silver Pepsi Bezel Blue dial	7699	5	0	Rolex	GMT-Master II	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-820l4-mnb06pm47hfnd1	NBW5PLZC	MK Watch  Runway Twisted 3131 Chronograph Gold Tone	5499	5	51	Michael Kors	Runway Twisted	Authentic
+https://down-ph.img.susercontent.com/file/4f917b39cccc7ed2250f6b11dcc547bf	CZWLMSIA	Mk Watch BS pearl dial Motherpearl chronograph watch #each	5259	4.9	285	Michael Kors	Bradshaw (Motherpearl)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lg-mohtwc5b4e8fc3	YP69HRDU	MK Watch Darcy Rhinestone dial MK3216 Womens Quartz watch #each	5169	5	6	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/8e5f40abe9f97cffd1e464602bfb8c28	R9TYP0CX	Mk Watch BS pearl dial Motherpearl chronograph watch #each	5259	4.9	1000	Michael Kors	Bradshaw (Motherpearl)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l5-mog6ykpm20ao91	BL7ZP2XE	Pawnable MK Watch Gold green Slimrunway plain dial MK3435	5169	4.8	0	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0s-mciu2xul48vla4	0G7TKTY3	MCLKRS watches MK Mercer Leather White	5349	5	6	Michael Kors	Mercer	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zto-ml7aaqlm29s2d7	V2VP62JY	MK Watch Square face authentic quality mk3665 / mk3644	5169	5	7	Michael Kors	Square face (MK3665/MK3644)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820le-mnmgl0sp1kox64	1OCOG8FU	MK watch - Averi MK2525 ladies' wristwatch - Japan movement	5349	5	16	Michael Kors	Averi	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztm-mi3trt8m7oxtb9	YQFROUZG	MK Watch Gold orange Darcy - Authentic quality	5169	4.9	0	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l8-mmzkxxib8rgi6b	3RBNUQSZ	MK Watch pawnable Slim Hartman authentic quality watches	5349	4.9	19	Michael Kors	Hartman	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zti-mmcv24ogm7lu53	L0M7KMJQ	Casual watches PS numbers dial Philip Stein Teslar dual time watch	6799	4.7	189	Philip Stein	Teslar Dual Time	Super C
+https://down-ph.img.susercontent.com/file/4b2d0d8c3baf4b72de627981f2dd4be0	I3Q0JWHU	MK Watch, Slim Quartz Ladies Watches Slimrunway roman dial Pawnable&COD	5169	4.9	236	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasj-m875pflllbub6d	XX006XFQ	Pawnable Watch Petite  MK3691 Jubilee mini lexington full stone  26mm	5709	5	21	Michael Kors	Lexington (Mini)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zth-mf4vqwsvjrbif9	UKEI0ABB	TOP GRADE Nhpn watch - FSL Grant Chronograph (identified as FS4814).	5349	5	14	Fossil	Grant (FS4814)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztm-mk4u5bxpjzlwc7	W35GZNMW	MK watch  Runway with date & chrono function #Sold per piece	5349	5	3	Michael Kors	Runway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lg-mnksuo6fjbie1d	LJVA0T1I	MK Watch -  TISSOT  - Automatic mechanical	7199	4.9	0	Michael Kors	Not specified (Tissot band)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zte-mi2g1503ubd0c5	CQVYDVVW	MK watch Bradshaw Ceramic MCLKRS watch w/functional chronograph #Sold per piece	5349	4.9	422	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasj-m8vo8zq7qe75ce	SQZMDU3M	RADO BOX, Gift boxes with paperbag ✔complete inclsuions	4299	4.3	0	Rado	Not a watch	Super C
+https://down-ph.img.susercontent.com/file/2c935699291536dd09785639652d483c	7X4D5AHT	Pawnable watch MK Twisted 3235 Lady Nini gold watch	5499	4.9	500	Michael Kors	Twisted (Lady Nini)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztn-mel13nlb3fghcd	5BWJDZTY	ROLEX Ordinary BOX, Gift boxes, Box&Paperbag	4199	4.5	0	Rolex	Not a watch	Super C
+https://down-ph.img.susercontent.com/file/edb5ce7a3f9b4d0bee7e0348eb8b0b28	2ZJTLU8C	MJ Watch Square style Marc Jacobs Mandy Ladies Watch MJ3549	5349	4.8	64	Marc Jacobs	Mandy	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l8-mn57ivoeoglh94	J4RS4K3Y	MK watch  'Brenner' Square face Mesh Strap Watch, 31mm | COD	5079	5	47	Michael Kors	Brenner	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820li-mogde6ziiubw13	OM7FKH5F	MCLKRS Pawnable MK Mini Lexington stone dial 26mm petite watch	5749	4.8	0	Michael Kors	Lexington (Mini)	Authentic
+https://down-ph.img.susercontent.com/file/8f06616a323f3851a2f8966a17dcadab	FL2410WM	MK Watch Blair Ceramic mk5493	5799	5	76	Michael Kors	Blair	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasl-mai0tf2rlwaw35	3DDZGTXS	MJ Watch  Series MBM3101  Authentic Quality Unisex watch	6158	4.8	95	Marc Jacobs	MBM3101	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7r990-ltddmpw77379e7	3MINUIPC	MK Watch BROWN pearl dial MK Motherpearl   Chronograph Watch	5681	4.9	35	Michael Kors	Bradshaw (Motherpearl)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0g-mc030kjptcu30c	0C8MNH7Q	MK Watch  Bradshaw Specials Chronograph Watch MK6398 #each	5709	5	135	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zte-mgem2f8i5tsf79	0HWO5DAQ	OM EGA BOX  Gift boxes with paperbag ✔complete inclsuions	4399	5	0	Omega	Not a watch	Super C
+https://down-ph.img.susercontent.com/file/d6d3021fb0cc2af510c3d0f1a9709e64	GWB1F6B9	MK Watch pawnable MK3295 Mini Darcy 26mm Ladies watches	5299	4.9	645	Michael Kors	Darcy (Mini)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0r-mdr8l37lkwoj7a	4J1DWW4G	Nhpn Fo ssil  Slim analog watch with functional date	5099	5	59	Fossil	Slim analog	Authentic
+https://down-ph.img.susercontent.com/file/c96fce3aef5d994c223f06dcaadd355a	QQNR95OW	Authentic Quality MK Watch Runway MK5191 /MK5145 Rubber	5485	4.8	105	Michael Kors	Runway	Authentic
+https://down-ph.img.susercontent.com/file/3c4bf7684a11db1dd2497ebeccd179f3	H67G62YK	Pawnable MK Watch, MK6487-MK Logo glitz #Sold per piece	6358	4.9	720	Michael Kors	MK Logo glitz (MK6487)	Authentic
+https://down-ph.img.susercontent.com/file/840dcccccebdb45adca1028b6f7d4b11	AG0JETA5	MK watch  Parker ceramic plain analog mk6427	5349	5	54	Michael Kors	Parker	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztp-mfw1atrp2ccoc1	X9DIX1JO	MK  watch 6077 Rose gold Ritz	5999	4.8	440	Michael Kors	Ritz	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztm-mlh4pbwm2gw428	ON0PIQWQ	Business watches'  Green Leather watch Philip stein dual time	5799	4.9	0	Philip Stein	Dual Time	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztg-mi3thwskjzsy10	3JZWPZWD	MK Watch - Bradshaw chronograph Silver #Sold per piece	5499	5	0	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasj-machq2d9iuni3d	ZK0N9K8N	TRB ###✔T O R Y B U R C H watch TRB -1003 IVORY #Soldperpiece	5499	4.9	56	Tory Burch	TRB-1003	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0g-md5ivosgqe0e00	6YZT5ERM	MK watch pawnable MK colette   MK6600  MK6604 MK6605 MK6606	5299	4.9	113	Michael Kors	Colette	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztj-mm19rpc4x14xf2	XFAZ9KG6	TOP GRADE VBLGRI SKELETON DIAL CHRONOGRAPH WATCH	6699	4.5	9	Bvulgari	Skeleton Dial Chronograph	Super C
+https://down-ph.img.susercontent.com/file/ae99984d67f5387b0b6d1b9535c56e9f	R8ALXKUQ	MK Watch, Slim Quartz Ladies Watches Slimrunway roman dial #Sold per piece	5169	4.9	1000	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/faeea032e18db06c15444987afd7a3f0	6K25XMPT	Pawnable MK Watch Slim Hartman MK3491	5349	4.9	240	Michael Kors	Hartman	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0m-mdfsy2vramwa92	XXSW005O	PHILIP STEIN BOX,Gift boxes  with paperbag ✔Complete Inclusions	4250	4.9	0	Philip Stein	Not a watch	Super C
+https://down-ph.img.susercontent.com/file/58c443d4ee7547fd9e72338b20c6cbae	480AXW4V	MJ Watch Square style Marc Jacobs Mandy Ladies Watch MJ3549	5870	4.8	530	Marc Jacobs	Mandy	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lg-mogek84rs17134	CHTRFKE8	SEIKO BOX,Gift boxes  with paperbag ✔Complete Inclusions	4399	4.9	0	Seiko	Not a watch	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0m-mbdkbw9kdyvc2b	APDCZPE6	pawnable watch  MK Twisted 3131 / silver tone 3149	5499	5	4	Michael Kors	Twisted	Authentic
+https://down-ph.img.susercontent.com/file/997cadff6faef9869bf82a443e9560a8	JO39W168	MK watch White gold Parker ceramic plain analog mk6400	5619	4.9	121	Michael Kors	Parker	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-23010-e5yepy1v99lv8a	5EN3L55M	MK Watch Pawnable Bradshaw Gold Orange dial, Authentic quality watches #each	5499	4.9	0	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l5-mnxvko43gxdu20	LYXUCSOC	PATEK Original BOX  Gift boxes with paperbag ✔complete inclsuions	5999	4.9	0	Patek Philippe	Not a watch	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-7r98q-lvibfk73545rd2	3HKHJJK4	pawnable mk watch big size mk watch mercer authentic quality	5349	4.9	44	Michael Kors	Mercer	Authentic
+https://down-ph.img.susercontent.com/file/335f6b6116632e4ae9506b805afd163c	3RJEIW5T	MK Watch  BLUE  Mercer Chronograph Watch #COD	6159	4.9	0	Michael Kors	Mercer	Authentic
+https://down-ph.img.susercontent.com/file/6473ad0ed1de38ea326106c578b3a7ac	DN9LAMBL	MK Watch Newyork Signature watch mk5662 #pawnable #US Grade #each	5499	4.9	127	Michael Kors	New York	Authentic
+https://down-ph.img.susercontent.com/file/2e98ac13ee5759757ef2c22dd280cf06	AQSJQVPY	MK Watch Norie mk3560 Analog authentic&pawnable watche #COD	5349	4.9	297	Michael Kors	Norie	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztg-mlele21rcc9b8d	SEALL1PW	MK Watch Slimrunway more Logo MK3335 Slim watch #each	5169	4.2	13	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztj-mhco8cr4ag3s7c	53RQC296	MK watch - MK3677 Libby - Authentic quality	5485	4	5	Michael Kors	Libby	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zti-mlel0lb0uebl4a	8KET5ILB	MK Watch Slimrunway more Logo MK3335 Slim watch #each	5169	4.9	720	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lf-mnnq4wmky6813f	29IS58BH	RX WATCH Rolex Daytona-plain luminous dial AUTOMATIC Mechanical	6999	4.6	40	Rolex	Daytona	Super C
+https://down-ph.img.susercontent.com/file/9c8930865790cec420e07d567ddfc4cd	ZZ64XJEB	Mk Watch BS pearl dial Motherpearl chronograph watch #each	5259	4.9	328	Michael Kors	Bradshaw (Motherpearl)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztd-mhcnaezkj6ksfe	WI8ETP1B	MK watch - Square face MK3950	5349	4.9	0	Michael Kors	Square face (MK3950)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7r98s-lu4ltu4a2uuqab	1BJ8PQ0C	pawnable mk watch mk5770 gold signature series watch 38mm	6399	5	51	Michael Kors	Signature series	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0u-mdr4yrmt4y6339	WBNAGAAP	Nhpn Fo ssil  Perfect Boyfriend watch Gold Dial   F-S-L ES3884	6069	5	24	Fossil	Perfect Boyfriend (ES3884)	Authentic
+https://down-ph.img.susercontent.com/file/79d2c1d77682092c2ae0c3b84bc7203d	ON8F3U64	Pawnable watch MK Twisted 3235 Lady Nini gold watch	5499	4.9	93	Michael Kors	Twisted (Lady Nini)	Authentic
+https://down-ph.img.susercontent.com/file/26a637f25d1b7ec24e9ff31e37848c13	8A1YAAKE	Mk Watch BS pearl dial Motherpearl chronograph watch #each	5259	4.8	176	Michael Kors	Bradshaw (Motherpearl)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820la-mndtr9qzpb7l71	KAF5NH24	MK Watch Jaryn Heart mk3623 Big Heart Designed	5349	4.8	79	Michael Kors	Jaryn Heart	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztg-mhcp5psolc0caa	9JI9YIXF	MK watch - Hunger Stop BS Worldmap designed MK6272 #Sold per piece	5349	4.9	0	Michael Kors	Bradshaw (Worldmap)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztj-mmfoz2gv1zb96b	VZDC63GA	MICHAEL KORS SQUARE FACE BRYN MK6134 MK WATCH	6069	4.9	0	Michael Kors	Bryn	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zte-mlptogjqeps08a	TLB2SWP0	TOP GRADE Casual watch Skeleton type with Rhinstones designed - VBLGRI	6609	5	4	Bvulgari	Skeleton Dial	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-820lg-mnb0eyc36scj33	C6G7NH0T	MK Watch Runway Twisted 3131 Chronograph Gold Tone	5499	5	19	Michael Kors	Runway Twisted	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztk-mmcog2watm9x9b	EDOJEMYO	Michael kors watch & bangles BS MICKEY 6538 Set 2 bangles Rose-gold tone	7014	5	51	Michael Kors	Bradshaw (Mickey)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztj-mkoo1qfj99mt5c	LG9420TV	MK Watch Bradshaw Gold purple dial 43mm	5499	5	2	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasf-mb39b4jkwnsh2f	AO7JSCPH	MK Watch Slim Runway Twisted Twotone champagne dial ladies watch (model MK3222)	5439	4.9	338	Michael Kors	Runway Twisted	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zto-meqlj4rn5zwmd7	1GESAECQ	watch EST 1941 pawnable watch for womens	5979	5	10	Coach	Not specified	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztc-mlr43szpslc3e2	IIF5W0PH	pawnable mk watch series Gold paris signature, authentic quality	5499	4.9	22	Michael Kors	Paris Signature	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7r98v-llx7lyk3mdip8b	M8YKIVL3	Pawnable MK Watch Catlin Crystal MK3338	5999	4.9	38	Michael Kors	Catlin	Authentic
+https://down-ph.img.susercontent.com/file/87ee5a6bb8ea2986fb25d22eec38c28b	490QC7U4	pawnable watch MK Twisted 3131 chronograph watch	5499	5	78	Michael Kors	Twisted	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztm-mm04kkipvll1be	99Q3NW3Z	Michael Kors RUNWAY LOGO PAWNABLE MK WATCH GOLD-TONE 5473	5690	5	19	Michael Kors	Runway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasa-ma3naybj3cg4f4	7MGTV52X	Pawnable watch Slim MK3590 #Sold per piece	5099	5	26	Michael Kors	Slim (MK3590)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztf-mk3i03pp2yh19e	QLHZOJ5U	MK Watch Pawnable MK Portia Bangle Type Analog Quartz Ladies watches	5979	5	5	Michael Kors	Portia	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztj-mft5tmhstd71ea	P579WQ65	MK set watch Rose gold camille 36mm ladies watch	6114	4.9	0	Michael Kors	Camille	Authentic
+https://down-ph.img.susercontent.com/file/1f6c41abdd8f01f1b27791c151e86c4e	T3Q4EM8M	Luxury Brand Rolex Datejust roman dial 36mm K-Gold Unisex AUTOMATIC watch	6518	4.6	25	Rolex	Datejust	Super C
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasb-m8voo1w6c6fy89	HCV7ZWWW	EMPORIO ARMANI Box ,Gift boxes ✔complete inclsuions	4399	4.9	0	Emporio Armani	Not a watch	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7r990-ltuqmq421hmr3f	PMMC20B1	MK Watch Pawnable MK Sofie #3881 Ladies watches	6349	4.5	13	Michael Kors	Sofie	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zte-me9ieo43ri8534	52X41X1D	MK    5706 MK Logo Full stone [ SOLD PER PIECE ]	6099	5	9	Michael Kors	MK Logo (MK5706)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lf-mnxx5o09534187	4ONO6XDM	EST 1941 C O A C H pawnable watch for womens	5979	5	7	Coach	Not specified	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7r98q-ltuqbg3i8fw009	NE0RZMHW	MK Watch Gold for Ladies MK Courtney pave MK3704	6649	4.9	0	Michael Kors	Courtney	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zth-mhjsjmsxqy2pd6	E75EYUJ9	MK Watch - Twisted MK3608 - Authentic quality	6049	5	6	Michael Kors	Twisted	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztl-mg4hd1qg8few05	W4RTH8RP	MK set 2 bangles Square face leather watch MK series	6799	4.9	0	Michael Kors	Square face (generic)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztg-mjywtqca0937b5	5747G5WN	MK set 1 Bangle  - Slimrunway mesh watch	5799	5	3	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7r98z-lzfmcvt7xuke91	K5P4X1B2	D W~D@niel W3llington mesh  Black/Rsg watch Fashion watch,unisex	5599	4.9	0	Daniel Wellington	Mesh (Black/Rose Gold)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztm-mh5mgy10pm312d	Z9IENDG9	MK WATCH Pawnable MK6538 BS MIckey Chronograph watch #Soldperpiece	5889	5	91	Michael Kors	Bradshaw (Mickey)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820le-mn3utgckvmkka1	4ES6XU0D	MK Watch Slim Runway Twisted Twotone white dial ladies watch	5439	4.8	62	Michael Kors	Runway Twisted	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zti-mel0djifgc1s3e	RR6N2H4X	MK Michael Kors Dracy mesh Plain analog display	5199	4.9	0	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/30072546f8d880d7b6b15f7ea3753a5f	L93XNFK9	LUXURY TIEKE GOLD Dragon Skeleton Automatic Mechanical Watch #authenticQualitypawnable	5588	5	19	Tieke	Dragon Skeleton	Super C
+https://down-ph.img.susercontent.com/file/a805b145fd72f84b19799ef6440b94a5	ZAQIHJD2	MK Watch Pawnable Slimrunway MK Logo MK3549/MK3477 #each	5299	4.5	56	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztc-mfhrddp2ufik5f	NRUJZSUK	Pawnable MK Watch Rosegold  Paris Signature watch mk5716 authentic quality best wishes	5499	5	83	Michael Kors	Paris Signature	Authentic
+https://down-ph.img.susercontent.com/file/18d7ca7c77a07d2e3330ac70e05debf3	1B6YSQ80	MK Watch Pawnable Goldtone Darcy Watch Set of 2 Bangles	6339	4.8	63	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/0d36c58a25620800b600c6a6e09b63d0	7N5U6MIE	MK Watch pawnable  MK6316 Blair Twotone Gold-Rosegold 38mm	5799	4.9	0	Michael Kors	Blair	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7qul1-lev3najil98ud5	D3KEDUP5	MK SET MK Watch pawnable Squareface Emery small size mk3324	6699	5	5	Michael Kors	Emery	Authentic
+https://down-ph.img.susercontent.com/file/d2086171d642d931fad3f8a994170fe0	SRXO02AZ	(COD) Stainless Gold Classic MK Bangles, Fashion bangles	4550	4.9	0	Michael Kors	Bangles (no watch)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lh-mn18nl0pczk1b9	4NWYPAO4	Pawnable MK Watch, MK6487 BS MK Logo glitz # SOLD PER PIECE	6358	5	7	Michael Kors	MK Logo glitz	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0n-mcmtm6r41uy9a3	ZH86Z0Z4	OEM AR MANI  ladies watch	6249	5	3	Emporio Armani	Not specified	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztl-mj4vy0xdjx8g61	NTM76A24	Pawnable MK Watch mini sofie 26mm authentic quality	6149	4.7	80	Michael Kors	Sofie (Mini)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l4-mog6rrpzrfux1d	H3SZDVY0	MK Watch pawnable - Gold brown  MK Slimrunway plain dial	5169	4.9	0	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zti-mfuwdw43ljbf0a	7RGTDB74	MK set watch - BS Mickey twotone gold white with 2 bangles	6699	4.9	0	Michael Kors	Bradshaw (Mickey)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasj-m5tg41bbth6r0c	HU004D07	(COD) Stainless Gold Classic MK Bangles, Fashion bangles	4550	5	0	Michael Kors	Bangles (no watch)	Authentic
+https://down-ph.img.susercontent.com/file/084d3770dddf2f01d7c2719cd5d4169d	2IUO1ECM	Luxury Brand Rolex Datejust 36mm K-Gold Unisex AUTOMATIC watch	6518	5	8	Rolex	Datejust	Super C
+https://down-ph.img.susercontent.com/file/3da0e0a2cf4bd0b1a01a43b688ab792e	I7SYMAE2	Pawnable MK Watch Gold-tone Darcy Ladies Watch with Bangles	6699	5	111	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7qukw-lev3najiig3y53	6A17L43C	MK SET  Rosegold MK watch pawnable bradshaw+2 bangles, pawnable watch	7149	4	16	Michael Kors	Bradshaw	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasi-m1sa5kgk9dgl2a	A7PDN171	Pawnable MK watch Parker plain analog mk6425	5999	4.9	0	Michael Kors	Parker	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztk-mm04kse624915d	52PUJV2J	Michael Kors RUNWAY LOGO PAWNABLE MK WATCH GOLD-TONE 5473	5690	5	47	Michael Kors	Runway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820l9-moj3hxbf1p1o0a	DDF4932D	ROLEX datejust Gold  PLAIN automatic watch #sold per piece	6518	5	2	Rolex	Datejust	Super C
+https://down-ph.img.susercontent.com/file/00dfa93e47840c860dfa1f395296c4aa	TB37CGIW	COD | Pawnable | Onhand | MK Watch Slimrunway 4eye  #AuthenticQuality	6349	4.9	0	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/7930ea72829119c63e5aeba5d84cebe9	8NW7R7B5	MK Watch Portia mk3680 Blue ladies watch authentic&pawnable	5349	5	2	Michael Kors	Portia	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820li-mn17t1jio5j629	LK6GXZGG	MICHAEL KORS PARKER  WATCH MK LOGO FULL STONE DIAL	6299	5	4	Michael Kors	Parker	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztj-mkd5enolu68564	O385A21H	MK set watch   - MK3304 Mini MK Logo full stone - Authentic quality	6599	3	7	Michael Kors	MK Logo (Mini)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasj-m5tg4qrikqku92	QUGJG2HC	(COD) Stainless Gold Classic MK Bangles, Fashion bangles	4550	5	0	Michael Kors	Bangles (no watch)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztn-mk3i1n0o0b2ef8	99M76HLJ	MK Watch Pawnable MK Portia Bangle Type Analog Quartz Ladies watches	5979	4	9	Michael Kors	Portia	Authentic
+https://down-ph.img.susercontent.com/file/e147a013d8a50e438c9941765aebd276	DEE1EUCN	MK Watch Slim Ladies Watch with Bangles	7290	4.9	0	Michael Kors	Slim (generic)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134201-23020-bfeeerhfrynvfe	H8BGLTOD	Gold-tone MK SET watch MK Portia heart, pawnable authentic quality watches	6999	4.9	0	Michael Kors	Portia (Heart)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0p-mdpt71fj7yi2a8	Z4D8S1JM	3 Color D-W Classic Bangles, Fashion bangles, 1 bangle only	4899	4.9	0	Daniel Wellington	Bangles (no watch)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134201-23020-45cwgksuqynv17	VN5NUMRR	MK SET Gold-tone MK watch pawnable Slim Love	6699	5	1	Michael Kors	Slim Love	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0i-md9rcztp26o091	YQ3WYZUO	Stainless Gold Classic MK Bangles, Fashion bangles	4550	4.9	0	Michael Kors	Bangles (no watch)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztn-mk0b64nrooap9f	Z3T0WMO9	Pawnable mk watch set 3 bangles Gold-tone slimrunway gold green	6999	4.9	0	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/c556f1c3e3968b9cf99427d240ff9339	JWK9XUHW	MK Watch pawnable MK Portia mk3639/mk3640 Analog womens watch	5349	4.4	9	Michael Kors	Portia	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7qul6-lg4kks9ehtv4ad	6F8A4MZD	MK watch MK Gold Darcy Mesh watch set with bangles #authentic quality watches	6069	5	1	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/2477f161ef947788a8ad0125f2d9b3cb	LHZCQ49X	3 Color L-V Classic Bangles, Fashion bangles	4899	4.9	0	Louis Vuitton	Bangles (no watch)	Authentic
+https://down-ph.img.susercontent.com/file/cfcb9ab5159507eac84df53aa6d0606c	K2GN1CQY	pawnable mk watch set mk darcy full stone rosegold	6339	4.9	12	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasb-m5tg5gyc91dve7	QPRZOD7F	(COD) Stainless Gold Classic MK Bangles, Fashion bangles	4550	5	0	Michael Kors	Bangles (no watch)	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7quky-lfjcubbc5xcv3a	1OP7HQQD	Pawnable MK Watch set  MK Slimrunway roman dial with 2 bangles	6249	4.9	0	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasd-maxozhlxs4325c	8QZB84DY	Pawnable MK Watch Slimrunway MESH SET of Bangles	6249	4.8	16	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0s-mbhm7pujrfma01	PQ8D3HC7	MK Set MK Blair gold white pawnable watch	7329	4.9	0	Michael Kors	Blair	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7qukw-ljrvyptvyxkcf0	NB5ISJK7	MK Watch Pawnable Slimrunway MK Logo MK3477/MK3548  #Soldperpiece	5299	5	9	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztn-mft8zeoucvewa9	GOYSZSMR	MK set watch   - MK 5473 Runway mk logo plain dial	6137	4.9	0	Michael Kors	Runway	Authentic
+https://down-ph.img.susercontent.com/file/a3c18c8a9a6acb39b5c37da79c00f91f	1WY254PW	MK Watch Portia mk3706  ladies watch authentic&pawnable	5349	4.9	0	Michael Kors	Portia	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lb-mn17svltvf9i31	UA1DSU90	MICHAEL KORS PARKER  MK LOGO FULL STONE DIAL UNISEX WATCH	6299	5	17	Michael Kors	Parker	Authentic
+https://down-ph.img.susercontent.com/file/285e94eba3f2219aa784e61da572988d	481VII1H	US Grade, MK Set, MK Parker CEramic Watch with bangles	7249	4.9	0	Michael Kors	Parker	Authentic
+https://down-ph.img.susercontent.com/file/8a800ddb6118394828e0139717491b4c	I6QSYMWD	Pawnable MK watch with bangles  MK Slimrunway mk6682	6499	4.9	0	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/8d8afa78b84606fac13497e83094cf1d	S0VTSLQW	MK Watch Slimrunway Mesh Adjustable Lock Set of Bangles	6699	5	3	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820lg-mn3njz8qj30gca	3GNSXCYP	Pawnable mk watch set 3 bangles Gold-tone slimrunway gold white	7349	4.9	0	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7ra0l-md9r7c19a5wu4d	3G7XIA7U	3 Color BVL Classic  Bangles, Fashion bangles	4899	3	0	Bvulgari	Bangles (no watch)	Super C
+https://down-ph.img.susercontent.com/file/0835b5589615fe1708eb43c21a796218	WGNOSJEA	MK Watch Slimrunway Mesh Adjustable Lock Set of Bangles	6699	4.5	6	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7r98q-lu1jsphqqz7685	XFEUQ824	MK SET Pawnable Watch; 26mm Petite Mini Lexington MK3229	6609	5	1	Michael Kors	Lexington (Petite)	Authentic
+https://down-ph.img.susercontent.com/file/3c81e8a50ce69627d140865a0d424dc7	A0E4J0OV	MK Watch 36mm Slimrunway MK Logo Ladies Watch set of Bangles	6499	5	2	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/7a59c02b7d658cc89480ce6bdfb217b2	232TYG8J	MK watch Slimrunway more logo dial with 2 bangles 'MK SET WATCH'	6789	4.8	14	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81zti-mft5r5lzixai22	D3TUN3V3	MK set watch  Gold tone MK Darcy with 2 bangles Pawnable watch	6339	4.9	0	Michael Kors	Darcy	Authentic
+https://down-ph.img.susercontent.com/file/c58c4d80202875d60b2a9a3458a0f556	CAI3H4A1	Authentic! MK Watch Slimrunway Ladies Watch Set of Bangles	6499	4.9	0	Michael Kors	Slimrunway	Authentic
+https://down-ph.img.susercontent.com/file/8cd002a4e94ce5f9e2e24e7feafc01c4	NK3NH5ME	Authentic!! MK Watch Ladies Watch BLAIR Watch Set of Bangles	7329	5	14	Michael Kors	Blair	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-820ld-mn17znmfa8ee43	0GKJPBZH	MICHAEL KORS  PARKER LARGE MK LOGO DIAL MK6313	6299	4.9	0	Michael Kors	Parker	Authentic
+https://down-ph.img.susercontent.com/file/e65362565b99e0eb735a6fd331e5511a	MW84TA9W	Pawnable MK Watch Set of Bangles MK Colette Gold-tone	6599	4.9	0	Michael Kors	Colette	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-81ztc-mmbivnfhet5166	OEAP5JBO	MICHAEL KORS RUNWAY CERAMIC ROSE GOLD TONE WATCH WITH LARGE MK LOGO DIAL	5600	3.7	7	Michael Kors	Runway	Authentic
+https://down-ph.img.susercontent.com/file/ph-11134207-7rasc-majgbwzfn2yw7f	JKGHVEW8	MK SET Square face mesh watch adjustable lock with 2 bangle	6609	5	4	Michael Kors	Square face (generic)	Authentic`;
+
+    // ---- PARSING TSV ----
+    function parseProducts(tsv) {
+        const lines = tsv.trim().split(/\r?\n/);
+        const headers = lines[0].split('\t');
+        const products = [];
+        for(let i=1; i<lines.length; i++) {
+            const row = lines[i].split('\t');
+            if(row.length < headers.length) continue;
+            const priceRaw = parseFloat(row[3].replace(/[^0-9.-]/g, ''));
+            if(isNaN(priceRaw)) continue;
+            products.push({
+                thumbnail: row[0],
+                sku: row[1],
+                name: row[2],
+                originalPrice: priceRaw,
+                review: row[4],
+                sold: row[5],
+                brand: row[6],
+                model: row[7],
+                type: row[8]
+            });
+        }
+        return products;
+    }
+
+    let allProducts = parseProducts(rawDataString);
+    // apply discount: discounted price = original - 1000 (min 0)
+    allProducts = allProducts.map(p => ({
+        ...p,
+        discountedPrice: Math.max(p.originalPrice - 1000, 0)
+    }));
+
+    // Global state
+    let cart = [];
+    let currentFilter = "all";
+    let currentSearch = "";
+
+    // DOM elements
+    const productsGrid = document.getElementById('productsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const brandFilter = document.getElementById('brandFilter');
+    const cartCountSpan = document.getElementById('cartCount');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const closeCart = document.getElementById('closeCart');
+    const cartIcon = document.getElementById('cartIcon');
+    const cartItemsList = document.getElementById('cartItemsList');
+    const cartTotalPriceSpan = document.getElementById('cartTotalPrice');
+    const cartItemCountSpan = document.getElementById('cartItemCount');
+    const resultCountSpan = document.getElementById('resultCount');
+
+    // Helper: save cart to localStorage
+    function saveCart() {
+        localStorage.setItem('vtp_cart', JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    function loadCart() {
+        const stored = localStorage.getItem('vtp_cart');
+        if(stored) cart = JSON.parse(stored);
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        cartCountSpan.innerText = totalItems;
+        if(cartItemCountSpan) cartItemCountSpan.innerText = totalItems;
+        if(cartTotalPriceSpan) cartTotalPriceSpan.innerText = totalPrice.toLocaleString();
+        renderCartItems();
+    }
+
+    function renderCartItems() {
+        if(!cartItemsList) return;
+        if(cart.length === 0) {
+            cartItemsList.innerHTML = '<div class="empty-cart-msg">Your cart is empty.</div>';
+            return;
+        }
+        cartItemsList.innerHTML = cart.map((item, idx) => `
+            <div class="cart-item">
+                <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+                <div class="cart-item-details">
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-price">₱${item.price.toLocaleString()}</div>
+                    <div class="cart-qty">
+                        <button data-action="dec" data-idx="${idx}">-</button>
+                        <span>${item.quantity}</span>
+                        <button data-action="inc" data-idx="${idx}">+</button>
+                        <button class="remove-item" data-action="remove" data-idx="${idx}"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        // attach events
+        document.querySelectorAll('.cart-qty button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const action = btn.dataset.action;
+                const idx = parseInt(btn.dataset.idx);
+                if(action === 'inc') {
+                    cart[idx].quantity++;
+                } else if(action === 'dec') {
+                    if(cart[idx].quantity > 1) cart[idx].quantity--;
+                    else cart.splice(idx,1);
+                } else if(action === 'remove') {
+                    cart.splice(idx,1);
+                }
+                saveCart();
+                updateCartUI();
+            });
+        });
+    }
+
+    function addToCart(product) {
+        const existing = cart.find(i => i.sku === product.sku);
+        if(existing) existing.quantity++;
+        else {
+            cart.push({
+                sku: product.sku,
+                name: product.name,
+                price: product.discountedPrice,
+                img: product.thumbnail,
+                quantity: 1
+            });
+        }
+        saveCart();
+    }
+
+    function openCart() { cartSidebar.classList.add('open'); cartOverlay.classList.add('active'); }
+    function closeCartFn() { cartSidebar.classList.remove('open'); cartOverlay.classList.remove('active'); }
+    cartIcon.addEventListener('click', openCart);
+    closeCart.addEventListener('click', closeCartFn);
+    cartOverlay.addEventListener('click', closeCartFn);
+
+    // filter & render
+    function getFilteredProducts() {
+        let filtered = allProducts;
+        if(currentFilter !== 'all') filtered = filtered.filter(p => p.brand === currentFilter);
+        if(currentSearch.trim() !== '') {
+            const searchLower = currentSearch.toLowerCase();
+            filtered = filtered.filter(p => p.name.toLowerCase().includes(searchLower) || p.sku.toLowerCase().includes(searchLower));
+        }
+        return filtered;
+    }
+
+    function renderProducts() {
+        const filtered = getFilteredProducts();
+        resultCountSpan.innerText = `Showing ${filtered.length} timepieces`;
+        if(filtered.length === 0) {
+            productsGrid.innerHTML = '<div style="text-align:center; grid-column:1/-1;">No watches found.</div>';
+            return;
+        }
+        productsGrid.innerHTML = filtered.map(prod => `
+            <div class="product-card">
+                <div class="badge-sale">₱1,000 OFF</div>
+                <img class="product-img" src="${prod.thumbnail}" alt="${prod.name}" loading="lazy" onerror="this.src='https://placehold.co/400x400?text=Watch+Image'">
+                <div class="product-info">
+                    <div class="product-name">${prod.name.length > 35 ? prod.name.slice(0,32)+'...' : prod.name}</div>
+                    <div class="sku">SKU: ${prod.sku}</div>
+                    <div class="price-row">
+                        <span class="original-price">₱${prod.originalPrice.toLocaleString()}</span>
+                        <span class="discounted-price">₱${prod.discountedPrice.toLocaleString()}</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-buy" data-sku="${prod.sku}" data-action="buy"><i class="fas fa-bolt"></i> Buy Now</button>
+                        <button class="btn btn-design" data-sku="${prod.sku}" data-action="design"><i class="fas fa-palette"></i> More Design</button>
+                        <button class="btn btn-cart" data-sku="${prod.sku}" data-action="cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        // attach event handlers
+        document.querySelectorAll('.btn-buy, .btn-design, .btn-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const sku = btn.dataset.sku;
+                const product = allProducts.find(p => p.sku === sku);
+                if(!product) return;
+                const action = btn.dataset.action;
+                const messengerUrl = `https://www.messenger.com/e2ee/t/1406309017489429?text=`;
+                if(action === 'buy') {
+                    const msg = `I'd like to purchase this watch:%0A%0AWatch Name: ${encodeURIComponent(product.name)}%0ASKU Number: ${product.sku}%0APrice: ₱${product.discountedPrice.toLocaleString()}%0AImage Link: ${encodeURIComponent(product.thumbnail)}`;
+                    window.open(messengerUrl + msg, '_blank');
+                } else if(action === 'design') {
+                    const msg = `Requesting more designs for this watch:%0A%0AWatch Name: ${encodeURIComponent(product.name)}%0ASKU Number: ${product.sku}%0AImage Link: ${encodeURIComponent(product.thumbnail)}`;
+                    window.open(messengerUrl + msg, '_blank');
+                } else if(action === 'cart') {
+                    addToCart(product);
+                }
+            });
+        });
+    }
+
+    function populateBrands() {
+        const brands = [...new Set(allProducts.map(p => p.brand))].sort();
+        brandFilter.innerHTML = '<option value="all">All Brands</option>' + brands.map(b => `<option value="${b}">${b}</option>`).join('');
+        brandFilter.addEventListener('change', (e) => { currentFilter = e.target.value; renderProducts(); });
+    }
+
+    searchInput.addEventListener('input', (e) => { currentSearch = e.target.value; renderProducts(); });
+
+    // checkout button
+    document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+        if(cart.length === 0) return;
+        let receipt = `VILLASIS TIME PIECES%0AOrder Summary%0A%0A`;
+        cart.forEach(item => {
+            receipt += `${item.name} × ${item.quantity} = ₱${(item.price * item.quantity).toLocaleString()}%0A`;
+        });
+        receipt += `-------------------------%0ATOTAL: ₱${cart.reduce((s,i)=>s+(i.price*i.quantity),0).toLocaleString()}`;
+        const checkoutUrl = `https://www.messenger.com/e2ee/t/1406309017489429?text=${receipt}`;
+        window.open(checkoutUrl, '_blank');
+    });
+
+    loadCart();
+    populateBrands();
+    renderProducts();
+</script>
+</body>
+</html>
